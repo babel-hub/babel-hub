@@ -1,11 +1,13 @@
-import { supabase } from "../../auth/supabase.ts";
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from "../../auth/useAuth.ts";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { LuLogOut } from "react-icons/lu";
+import { supabase } from "../../auth/supabase.ts";
+import { useAuth } from "../../auth/useAuth.ts";
 
 export const LogOutButton = () => {
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
     const [loading, setLoading] = useState(false);
     const logoutAction = useAuth((s) => s.logout);
 
@@ -13,12 +15,13 @@ export const LogOutButton = () => {
         setLoading(true);
         try {
             await supabase.auth.signOut();
-            logoutAction();
-            navigate("/login");
         } catch (error) {
             console.error("Error logging out", error);
         } finally {
+            queryClient.clear();
+            logoutAction();
             setLoading(false);
+            navigate("/login", { replace: true });
         }
     };
 
@@ -27,8 +30,9 @@ export const LogOutButton = () => {
             onClick={handleLogout}
             type="button"
             disabled={loading}
-            className={`w-full p-2 cursor-pointer flex items-center text-sm justify-start gap-2 text-red-500 rounded-xl hover:bg-gray-50
-                        ${loading && 'cursor-not-allowed opacity-75'}`}
+            className={`flex w-full cursor-pointer items-center justify-start gap-2 rounded-xl p-2 text-sm text-red-500 hover:bg-gray-50 ${
+                loading ? "cursor-not-allowed opacity-75" : ""
+            }`}
         >
             <LuLogOut />
             Cerrar sesión

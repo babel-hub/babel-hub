@@ -1,10 +1,10 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import ProtectedRoute from "../auth/Route.tsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 
-import Login from "../pages/auth/login.tsx";
+import LoginPage from "./auth/LoginPage.tsx";
 import TeacherDashboard from "../pages/teacher/dashboard/TeacherDashboard.tsx";
 import PrincipalDashboard from "../pages/principal/dashboard/PrincipalDashboard.tsx";
 import NotFoundPage from "../pages/misc/notFoundPage.tsx";
@@ -41,6 +41,7 @@ import TeacherCourse from "../pages/teacher/course/TeacherCourse.tsx";
 import TeacherCumulativeRecord from "../pages/teacher/course/cumulative-record/TeacherCumulativeRecord.tsx";
 import PrincipalCourseSchedule from "../pages/principal/courses/course-schedule/PrincipalCourseSchedule.tsx";
 import TeacherCourseSchedule from "../pages/teacher/course/shedule/TeacherCourseSchedule.tsx";
+import LandingPage from "./landing/LandingPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -52,39 +53,30 @@ function App() {
                 toastOptions={{
                     duration: 3000,
                     style: {
-                        background: '#fff',
-                        color: '#333333',
-                        borderRadius: '8px',
-                    },
-                    success: {
-                        style: {
-                            background: '#ffffff',
-                            color: '#333333'
-                        },
-                    },
-                    error: {
-                        style: {
-                            background: '#ffffff',
-                            color: '#333333'
-                        },
+                        background: "#ffffff",
+                        color: "#333333",
+                        borderRadius: "8px",
                     },
                 }}
             />
 
             <BrowserRouter>
                 <Routes>
-                    <Route path="/" element={ <Navigate to="/login" replace /> } />
-                    <Route path="/login" element={ <Login /> } />
+                    {/* Public routes */}
+                    <Route path="/" element={<LandingPage />} />
+                    <Route path="/login" element={<LoginPage />} />
 
+                    {/* Principal */}
                     <Route
                         path="/principal"
                         element={
-                            <ProtectedRoute>
+                            <ProtectedRoute roles={["principal", "admin"]}>
                                 <PrincipalLayout />
                             </ProtectedRoute>
                         }
                     >
-                        <Route path="dashboard" index element={<PrincipalDashboard />} />
+                        <Route index element={<Navigate to="dashboard" replace />} />
+                        <Route path="dashboard" element={<PrincipalDashboard />} />
 
                         <Route path="cursos" element={<Courses />}>
                             <Route path=":courseId" element={<CourseDetails />} />
@@ -108,65 +100,63 @@ function App() {
                         <Route path="notificaciones/asistencia" element={<AttendanceCenter />} />
 
                         <Route path="comunicados" element={<PrincipalAnnouncementsLayout />} />
-
                     </Route>
 
+                    {/* Teacher */}
                     <Route
                         path="/teacher"
                         element={
-                            <ProtectedRoute>
+                            <ProtectedRoute roles={["teacher"]}>
                                 <TeacherLayout />
                             </ProtectedRoute>
                         }
                     >
-                        <Route path="dashboard" index element={<TeacherDashboard />}/>
+                        <Route index element={<Navigate to="dashboard" replace />} />
+                        <Route path="dashboard" element={<TeacherDashboard />} />
 
                         <Route path="clases" element={<TeacherClasses />}>
-                            <Route path=":classId" element={<ClassDetails />}/>
-                            <Route path="cso/:courseId" element={<TeacherCourse />}/>
-                            <Route path="cso/:courseId/acumulados" element={<TeacherCumulativeRecord />}/>
-                            <Route path="cso/:courseId/horario" element={<TeacherCourseSchedule />}/>
+                            <Route path=":classId" element={<ClassDetails />} />
+                            <Route path="cso/:courseId" element={<TeacherCourse />} />
+                            <Route path="cso/:courseId/acumulados" element={<TeacherCumulativeRecord />} />
+                            <Route path="cso/:courseId/horario" element={<TeacherCourseSchedule />} />
                         </Route>
 
-                        <Route path="calendar" element={<TeacherCalendar />}/>
-                        <Route path="comunicados" element={<TeacherAnnouncementsLayout />}/>
+                        <Route path="calendar" element={<TeacherCalendar />} />
+                        <Route path="comunicados" element={<TeacherAnnouncementsLayout />} />
                     </Route>
 
+                    {/* Student */}
                     <Route
                         path="/student"
                         element={
-                            <ProtectedRoute>
+                            <ProtectedRoute roles={["student"]}>
                                 <StudentLayout />
                             </ProtectedRoute>
-
                         }
                     >
-                        <Route path="dashboard" index element={<StudentDashboard />}/>
+                        <Route index element={<Navigate to="dashboard" replace />} />
+                        <Route path="dashboard" element={<StudentDashboard />} />
                     </Route>
 
+                    {/* Parent */}
                     <Route
                         path="/parent"
                         element={
-                            <ProtectedRoute>
+                            <ProtectedRoute roles={["parent"]}>
                                 <ParentLayout />
                             </ProtectedRoute>
                         }
                     >
-                        <Route path="dashboard" index element={<ParentDashboard />} />
+                        <Route index element={<Navigate to="dashboard" replace />} />
+                        <Route path="dashboard" element={<ParentDashboard />} />
 
                         <Route path="acumulado" element={<CumulativeGPA />} />
                         <Route path="seguimiento-academico" element={<AcademicTracking />} />
                         <Route path="comunicados" element={<ParentAnnouncementsLayout />} />
                     </Route>
 
-
-                    { /* Not Found Pages section */ }
-                    <Route
-                        path="*"
-                        element={
-                            <NotFoundPage />
-                        }
-                    />
+                    {/* Not Found */}
+                    <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </BrowserRouter>
         </QueryClientProvider>

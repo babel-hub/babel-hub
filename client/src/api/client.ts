@@ -5,14 +5,21 @@ import { supabase } from "../auth/supabase.ts";
 
 const DYNAMIC_URL = import.meta.env.VITE_API_URL;
 
+let isHandling401 = false;
+
+const PUBLIC_PATHS = new Set(["/", "/login"]);
+
 const handleExpiredToken = async () => {
+    if (isHandling401) return;
+    isHandling401 = true;
+
     try {
         await supabase.auth.signOut();
     } catch (error) {
         console.error("Error signing out of Supabase:", error);
     } finally {
         useAuth.getState().logout();
-        window.location.href = ('/login');
+        window.location.href = "/login";
     }
 };
 
@@ -38,10 +45,8 @@ api.interceptors.response.use(
             });
         }
 
-        if (error.response && error.response.status === 401) {
-            if (window.location.pathname !== "/login") {
-                handleExpiredToken();
-            }
+        if (error.response && error.response?.status === 401 && !PUBLIC_PATHS.has(window.location.pathname)) {
+            handleExpiredToken();
         }
 
         if (error.response && error.response.status === 500) {

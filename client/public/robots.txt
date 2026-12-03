@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /principal/
+Disallow: /teacher/
+Disallow: /student/
+Disallow: /parent/
+Disallow: /login
