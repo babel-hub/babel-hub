@@ -13,6 +13,7 @@ import type { LinkedStudent, Parent } from "../../types";
 import { ParentsTable } from "./ParentTable.tsx";
 import { ParentToStudentFormModal } from "../ui/ParentToStudentFormModal.tsx";
 import { useParentStudentDelete } from "../../hooks/parents/useParentStudentDelete.ts";
+import {useOnSendMessage} from "../../hooks/parents/useOnSendMessage.ts";
 
 export function ParentsLayout() {
     const navigate = useNavigate();
@@ -20,6 +21,7 @@ export function ParentsLayout() {
     const { parents, loading, refetch } = useParentsData();
     const { deleteParentById, loadingDelete } = useParentDelete(refetch);
     const { loading: parentStudentLoading, deleteParentStudentById } = useParentStudentDelete(refetch);
+    const { sendMessageFunction } = useOnSendMessage();
 
     const [searchTerm, setSearchTerm] = useState("");
     const [modalMode, setModalMode] = useState<ModalModeTypes>('none');
@@ -44,6 +46,17 @@ export function ParentsLayout() {
     const handleOpenEdit = useCallback((parent: Parent) => {
         setParentToEdit(parent);
         setModalMode('edit');
+    }, []);
+
+    const handleOnSend = useCallback((parent: Parent) => {
+        const payload = {
+            courseId: "ee99d629-0a4f-4dc8-b7ce-fe6fa71e4fec",
+            studentId: "0845e785-9490-4dfe-96b3-d3261522079e",
+            weekStart: "",
+            force: false
+        }
+
+        sendMessageFunction(payload);
     }, []);
 
     const handleOpenDelete = useCallback((parent: Parent) => {
@@ -88,6 +101,7 @@ export function ParentsLayout() {
                 onAddStudent={handleOnAddStudent}
                 onEdit={handleOpenEdit}
                 onDelete={handleOpenDelete}
+                onSend={handleOnSend}
                 onDeleteStudent={handleOpenDeleteStudent}
             />
 

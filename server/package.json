@@ -22,6 +22,7 @@
     "jwks-rsa": "^4.0.1",
     "pdfmake": "^0.2.10",
     "pg": "^8.17.2",
+    "resend": "^6.40.1",
     "tsx": "^4.21.0"
   },
   "devDependencies": {

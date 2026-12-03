@@ -188,3 +188,11 @@ export interface StudentProfileData {
     is_active: boolean;
     created_at: string;
 }
+
+
+export interface SendWeeklyReportPayload {
+    courseId?: string;
+    studentId?: string;
+    weekStart?: string;
+    force?: boolean;
+}

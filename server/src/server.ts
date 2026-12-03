@@ -27,6 +27,7 @@ import announcementsRoutes from "./modules/announcements/infrastructure/announce
 import cumulativeRoutes from "./modules/cumulative/infrastructure/cumulative.routes.js";
 import coexistenceRoutes from "./modules/coexistence/infrastructure/coexistence.routes.js";
 import courseBreakRoutes from "./modules/course-break/infrastructure/courseBreak.routes.js";
+import notificationRoutes from "./modules/notifications/infrastructure/notification.routes.js";
 
 dotenv.config();
 
@@ -71,6 +72,7 @@ app.use("/announcements", announcementsRoutes);
 app.use("/api/cumulative", cumulativeRoutes);
 app.use("/api/coexistence", coexistenceRoutes);
 app.use("/api/course-break", courseBreakRoutes);
+app.use("/api/notification", notificationRoutes);
 
 app.use(globalErrorHandler);
 

@@ -1,5 +1,14 @@
 import api from "../../../../api/client.ts";
-import type {CreateStudent, CreateTeacher, UpdateTeacher, UpdateStudent, Courses, StudentProps, Parent} from "../types";
+import type {
+    CreateStudent,
+    CreateTeacher,
+    UpdateTeacher,
+    UpdateStudent,
+    Courses,
+    StudentProps,
+    Parent,
+    SendWeeklyReportPayload
+} from "../types";
 
 //Students Endpoints
 
@@ -86,4 +95,8 @@ export const deleteParent = async (id: string): Promise<void> => {
 
 export const deleteParentStudent = async (linkId: string): Promise<void> => {
     await api.delete(`/parents/student/${linkId}`);
+}
+
+export const sendMessage = async (payload: SendWeeklyReportPayload): Promise<void> => {
+    await api.post("/api/notification/weekly-report", payload);
 }

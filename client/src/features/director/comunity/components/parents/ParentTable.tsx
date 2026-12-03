@@ -5,16 +5,18 @@ import { HiPencil, HiTrash, HiX } from "react-icons/hi";
 import { FiPlus } from "react-icons/fi";
 import { ActionMenu, type MenuOption } from "../../../../../components/ui/menu/ActionMenu.tsx";
 import { formatFullDateString } from "../../../../utils/utils.ts";
+import {RiMailSendLine} from "react-icons/ri";
 
 interface ParentsTableProps {
     parents: Parent[];
     onAddStudent: (parent: Parent) => void;
     onEdit: (parent: Parent) => void;
     onDelete: (parent: Parent) => void;
+    onSend: (parent: Parent) => void;
     onDeleteStudent: (parent: Parent, student: LinkedStudent) => void;
 }
 
-export function ParentsTable({ parents, onEdit, onDelete, onAddStudent, onDeleteStudent }: ParentsTableProps) {
+export function ParentsTable({ parents, onEdit, onDelete, onAddStudent, onSend, onDeleteStudent }: ParentsTableProps) {
     const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
     const closeMenu = () => setActiveMenuId(null);
 
@@ -39,6 +41,7 @@ export function ParentsTable({ parents, onEdit, onDelete, onAddStudent, onDelete
                         parent={parent}
                         onDelete={onDelete}
                         onEdit={onEdit}
+                        onSend={onSend}
                         onDeleteStudent={onDeleteStudent}
                     />
                 ))}
@@ -54,6 +57,7 @@ interface ParentsRowProps {
     onEdit: (parent: Parent) => void;
     onAddStudent: (parent: Parent) => void;
     onDelete: (parent: Parent) => void;
+    onSend: (parent: Parent) => void;
     onDeleteStudent: (parent: Parent, student: any) => void;
     closeMenu: () => void;
 }
@@ -64,7 +68,7 @@ const RELATIONSHIP_TRANSLATIONS: Record<string, string> = {
     other: "Otro"
 };
 
-function ParentsRow({ parent, onEdit, onDelete, closeMenu, isOpen, onAddStudent, onDeleteStudent }: ParentsRowProps) {
+function ParentsRow({ parent, onEdit, onDelete, closeMenu, isOpen, onAddStudent, onSend, onDeleteStudent }: ParentsRowProps) {
     const menuRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -90,6 +94,11 @@ function ParentsRow({ parent, onEdit, onDelete, closeMenu, isOpen, onAddStudent,
             label: "Editar",
             icon: <HiPencil className="size-4" />,
             onClick: () => onEdit(parent),
+        },
+        {
+            label: "Enviar",
+            icon: <RiMailSendLine className="size-4" />,
+            onClick: () => onSend(parent),
         },
         {
             isSeparator: true,
