@@ -12,6 +12,7 @@ const HEATMAP_COLORS: Record<number, string> = {
     1: "#ff3b30",
     2: "#ffd60a",
     3: "#00C950",
+    4: "#155DFC"
 };
 
 export const PlatformShowcaseSection = () => {
@@ -277,11 +278,13 @@ function HeatmapView() {
             </div>
             <div className="heatmap-legend">
                 <i style={{ background: "#00C950" }} />
-                <span>Asistencia alta</span>
+                <span>Presente</span>
                 <i style={{ background: "#ffd60a" }} />
                 <span>Retardos</span>
                 <i style={{ background: "#ff3b30" }} />
                 <span>Fallas a revisar</span>
+                <i style={{ background: "#155DFC" }} />
+                <span>Justificada</span>
             </div>
         </div>
     );

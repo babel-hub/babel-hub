@@ -1,6 +1,11 @@
 import { LandingImage } from "./LandingImages.tsx";
 import type { CSSVars } from "../data/LandingContent.ts";
 
+import docentesYEstudiantes from "../assests/docentesyestudiantes.webp"
+import directivosYDocentes from "../assests/directivosydocentes.webp"
+import familiasYDocentes from "../assests/familiasydocentes.webp"
+import babelSeAdapta from "../assests/babelseadapta.webp"
+
 export const StorySection = () => {
     return (
         <section className="section-padded story-section" id="acompanamiento">
@@ -13,6 +18,7 @@ export const StorySection = () => {
                     <figure className="story-photo-item" data-reveal>
                         <div className="photo-frame">
                             <LandingImage
+                                src={docentesYEstudiantes}
                                 alt="Docente con su portátil y estudiantes en el aula"
                                 label="Imagen: Aula (e_aula)"
                                 style={{ objectPosition: "35% 40%" }}
@@ -28,6 +34,7 @@ export const StorySection = () => {
                     >
                         <div className="photo-frame">
                             <LandingImage
+                                src={directivosYDocentes}
                                 alt="Equipo del colegio reunido en torno a un portátil"
                                 label="Imagen: Directivos (e_dir)"
                                 style={{ objectPosition: "50% 35%" }}
@@ -43,6 +50,7 @@ export const StorySection = () => {
                     >
                         <div className="photo-frame">
                             <LandingImage
+                                src={familiasYDocentes}
                                 alt="Docente mostrando un portátil a una madre y su hija"
                                 label="Imagen: Familias (e_fam)"
                                 style={{ objectPosition: "50% 20%" }}
@@ -61,6 +69,7 @@ export const StorySection = () => {
                 <div className="evolution-grid">
                     <div className="evolution-photo" data-reveal>
                         <LandingImage
+                            src={babelSeAdapta}
                             alt="Docente trabajando en su portátil en una oficina del colegio"
                             label="Imagen: Oficina (office)"
                         />

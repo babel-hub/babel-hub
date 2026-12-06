@@ -24,14 +24,12 @@ export const LandingNavbar = () => {
             const currentY = window.scrollY;
             const delta = currentY - lastScrollY.current;
 
-            // Always show at the very top of the page
             if (currentY <= 68) {
                 setIsHidden(false);
                 lastScrollY.current = currentY;
                 return;
             }
 
-            // Small threshold prevents flicker from tiny trackpad jitter
             if (Math.abs(delta) < 6) return;
 
             setIsHidden(delta > 0);
@@ -45,33 +43,35 @@ export const LandingNavbar = () => {
     return (
         <nav
             aria-label="Navegación principal"
-            className={isHidden ? "is-hidden" : ""}
+            className={`px-5 ${isHidden ? "is-hidden" : ""}`}
         >
-            <div className="container">
-                <a className="navbar-brand" href="#inicio">
-                    <img src={logo} alt="Logo BABEL" fetchPriority="high" />
-                    <span>
+            <div className="max-w-6xl nav-main mx-auto bg-white/80 w-full rounded-xl">
+                <div className="container">
+                    <a className="navbar-brand" href="#inicio">
+                        <img src={logo} alt="Logo BABEL" fetchPriority="high" />
+                        <span>
                         BABEL<small>Recursos Académicos</small>
                     </span>
-                </a>
+                    </a>
 
-                <div className="navbar-links">
-                    <a href="#inicio">Inicio</a>
-                    <a href="#soluciones">Soluciones</a>
-                    <a href="#plataforma">Plataforma</a>
-                    <a href="#acompanamiento">Acompañamiento</a>
-                    <a href="#preguntas">Preguntas</a>
+                    <div className="navbar-links">
+                        <a href="#inicio">Inicio</a>
+                        <a href="#soluciones">Soluciones</a>
+                        <a href="#plataforma">Plataforma</a>
+                        <a href="#acompanamiento">Acompañamiento</a>
+                        <a href="#preguntas">Preguntas</a>
 
-                    <div className="navbar-actions">
-                        <Link
-                            className="button button-outline"
-                            to={dashboardPath ?? "/login"}
-                        >
-                            <span>{dashboardPath ? "Ir al panel" : "Iniciar sesión"}</span>
-                        </Link>
-                        <a className="button navbar-cta-advisor" href="#contacto">
-                            <span>Solicita asesor</span>
-                        </a>
+                        <div className="navbar-actions">
+                            <Link
+                                className="button button-outline"
+                                to={dashboardPath ?? "/login"}
+                            >
+                                <span>{dashboardPath ? "Ir al panel" : "Iniciar sesión"}</span>
+                            </Link>
+                            <a className="button navbar-cta-advisor" href="#contacto">
+                                <span>Solicita asesor</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

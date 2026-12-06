@@ -5,11 +5,11 @@ import type { CSSVars } from "../data/LandingContent.ts";
 const HEADLINE_WORDS = ["Plataforma", "digital", "de", "gestión", "académica"];
 
 const HERO_TABLE_ROWS = [
-    { name: "Estudiante A", grade: "4,5", width: "100%", color: "#3ecf70" },
-    { name: "Estudiante B", grade: "3,8", width: "94%", color: "#ffd60a" },
-    { name: "Estudiante C", grade: "3,5", width: "85%", color: "#ff9f0a" },
-    { name: "Estudiante D", grade: "3,1", width: "72%", color: "#ff3b30" },
-    { name: "Estudiante E", grade: "4,2", width: "98%", color: "#3ecf70" },
+    { name: "Sofía Gómez", grade: "4,5", width: "100%", color: "#3ecf70" },
+    { name: "Mateo Torres", grade: "3,8", width: "94%", color: "#ffd60a" },
+    { name: "Valeria Ruiz", grade: "3,5", width: "85%", color: "#ff9f0a" },
+    { name: "Samuel Díaz", grade: "3,1", width: "72%", color: "#ff3b30" },
+    { name: "Camila Rojas", grade: "4,2", width: "98%", color: "#3ecf70" },
 ];
 
 export const HeroSection = () => {

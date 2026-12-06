@@ -85,9 +85,9 @@ export const SHOWCASE_BARS = [
 ];
 
 export const SHOWCASE_HEATMAP_ROWS = [
-    { day: "Lun", cells: [3, 3, 3, 2, 3, 3, 1, 3, 3, 3, 3, 2, 3, 3] },
+    { day: "Lun", cells: [3, 3, 3, 2, 3, 3, 1, 3, 3, 3, 3, 4, 3, 3] },
     { day: "Mar", cells: [3, 3, 2, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 2] },
-    { day: "Mié", cells: [3, 1, 3, 3, 2, 3, 3, 3, 1, 3, 3, 3, 2, 3] },
+    { day: "Mié", cells: [3, 1, 3, 3, 2, 3, 4, 3, 1, 3, 3, 3, 2, 3] },
     { day: "Jue", cells: [3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 2, 3, 3, 3] },
     { day: "Vie", cells: [2, 3, 1, 3, 2, 3, 1, 3, 2, 3, 3, 1, 3, 2] },
 ];
@@ -105,50 +105,61 @@ export interface ModuleItem {
     description: string;
     placeholder: string;
     iconPath: string;
+    image?: string;
 }
 
 export const MODULES_LIST: ModuleItem[] = [
     {
-        id: "m1",
-        title: "Calificaciones y boletines",
-        description: "Registra notas con la escala de tu colegio y consolida boletines automáticamente.",
-        placeholder: "Imagen: Módulo Calificaciones (m1)",
-        iconPath: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z",
+        id: "module_image_1",
+        title: "Gestión docente",
+        description:
+            "Registro rápido de calificaciones y seguimiento del estudiante, con una operación docente simple.",
+        placeholder: "Imagen: Gestión docente (m1)",
+        iconPath:
+            "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
     },
     {
-        id: "m2",
-        title: "Control de asistencia",
-        description: "Toma lista por clase o jornada e identifica fallas reiteradas en segundos.",
-        placeholder: "Imagen: Módulo Asistencia (m2)",
-        iconPath: "M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 11l2 2 4-4",
+        id: "module_image_2",
+        title: "Configuración y roles",
+        description:
+            "Configura la plataforma y los roles para que cada usuario vea la información que necesita.",
+        placeholder: "Imagen: Configuración y roles (m2)",
+        iconPath:
+            "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12H2M22 12h-2M12 4V2M12 22v-2M6 6 4.6 4.6M19.4 19.4 18 18M18 6l1.4-1.4M4.6 19.4 6 18",
     },
     {
-        id: "m3",
-        title: "Observador y convivencia",
-        description: "Documenta anotaciones, bitácoras de seguimiento y publica lo autorizado a familias.",
-        placeholder: "Imagen: Módulo Convivencia (m3)",
-        iconPath: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8",
+        id: "module_image_3",
+        title: "Comunicación",
+        description:
+            "Facilita el intercambio de información entre los integrantes de la comunidad educativa.",
+        placeholder: "Imagen: Comunicación (m3)",
+        iconPath: "M4 5h16v11H9l-5 4z",
     },
     {
-        id: "m4",
-        title: "Horarios y carga académica",
-        description: "Organiza cursos, asignaturas y horarios docentes sin cruces ni reprocesos.",
-        placeholder: "Imagen: Módulo Horarios (m4)",
-        iconPath: "M3 4h18v18H3zM16 2v4M8 2v4M3 10h18",
+        id: "module_image_4",
+        title: "BABEL Acompaña",
+        description:
+            "Capacitación y acompañamiento: formación práctica para los usuarios en el manejo de BABEL.",
+        placeholder: "Imagen: BABEL Acompaña (m4)",
+        iconPath:
+            "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z",
     },
     {
-        id: "m5",
-        title: "Comunicados y circulares",
-        description: "Envía anuncios institucionales por colegio o curso con trazabilidad de lectura.",
-        placeholder: "Imagen: Módulo Comunicados (m5)",
-        iconPath: "M3 11l18-5v12L3 13v-2zM11.6 16.8a3 3 0 1 1-5.8-1.6",
+        id: "module_image_5",
+        title: "Inclusividad",
+        description:
+            "Gestiona ajustes razonables, apoyos pedagógicos y seguimiento estudiantil personalizado.",
+        placeholder: "Imagen: Inclusividad (m5)",
+        iconPath:
+            "M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 22v-7l7-3 7 3v7M9 22v-4h6v4",
     },
     {
-        id: "m6",
-        title: "Alertas tempranas y reportes",
-        description: "Monitorea indicadores de riesgo académico y convivencia para intervenir a tiempo.",
-        placeholder: "Imagen: Módulo Alertas (m6)",
-        iconPath: "M18 20V10M12 20V4M6 20v-6",
+        id: "module_image_6",
+        title: "Tesorería",
+        description:
+            "Cartera y procesos administrativos de la institución, en el mismo entorno que lo académico.",
+        placeholder: "Imagen: Tesorería (m6)",
+        iconPath: "M3 6h18v12H3zM3 10h18M7 15h3",
     },
 ];
 

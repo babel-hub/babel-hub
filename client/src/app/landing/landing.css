@@ -346,12 +346,13 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, .84);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--color-border);
     transition: transform .35s var(--ease-out);
     will-change: transform;
+    transform: translateY(1rem);
+}
+.babel-landing .nav-main {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
 }
 
 .babel-landing nav.is-hidden {
@@ -1177,7 +1178,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    margin: 22px 0 14px;
+    margin: 0 0 14px;
 }
 
 .babel-landing .card-icon {
@@ -1356,29 +1357,6 @@
     font-weight: 600;
     white-space: nowrap;
     font-size: clamp(.6rem, 4.1cqi, .78rem);
-}
-
-.babel-landing .comm-icons {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
-    padding: 14px 0;
-}
-
-.babel-landing .comm-icons svg {
-    width: 44px;
-    height: 44px;
-    stroke: #B4B4C6;
-    fill: none;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity .6s, transform .6s var(--ease-out);
-    transition-delay: calc(.5s + var(--step) * .12s);
 }
 
 .babel-landing .solution-card.is-visible .comm-icons svg {
@@ -2095,6 +2073,41 @@
     background: var(--color-primary-accent);
 }
 
+@media (max-width: 900px) {
+    .babel-landing .modules-section {
+        height: auto;
+        padding: 72px 0;
+    }
+
+    .babel-landing .modules-sticky {
+        position: static;
+        height: auto;
+        overflow: visible;
+        gap: 24px;
+    }
+
+    .babel-landing .modules-header {
+        padding: 0 28px;
+    }
+
+    .babel-landing .modules-track {
+        width: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 8px 28px 16px;
+        scrollbar-width: none;
+    }
+
+    .babel-landing .modules-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .babel-landing .module-track-card {
+        scroll-snap-align: center;
+    }
+}
+
 /* ==========================================================================
    Story & Adaptation Section
    ========================================================================== */
@@ -2137,7 +2150,6 @@
     aspect-ratio: 4 / 3;
     border-radius: 22px;
     overflow: hidden;
-    border: 2px solid var(--color-primary-accent);
     background: var(--color-surface);
 }
 
@@ -2549,13 +2561,13 @@
 }
 
 /* ==========================================================================
-   4-Column Navy Footer
+   Navy Footer (3 Columns + Socials + Legal · Mobile Friendly)
    ========================================================================== */
 .babel-landing .site-footer {
     background: var(--color-navy);
     color: #cfd9f5;
     border: 0;
-    padding: 76px 0 28px;
+    padding: 72px 0 32px;
     font-size: .95rem;
 }
 
@@ -2565,7 +2577,7 @@
 
 .babel-landing .footer-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1.2fr .9fr;
+    grid-template-columns: 1.3fr 1.2fr .9fr;
     gap: 40px;
 }
 
@@ -2580,7 +2592,7 @@
 .babel-landing .footer-slogan {
     margin-top: 16px;
     color: #b9c6ee;
-    max-width: 18em;
+    max-width: 20em;
 }
 
 .babel-landing .site-footer h4 {
@@ -2605,26 +2617,7 @@
 @media (hover: hover) {
     .babel-landing .footer-col a:not(.navbar-brand):hover {
         color: #fff;
-        transform: translateX(4px);
     }
-}
-
-.babel-landing .footer-location {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #fff;
-    font-weight: 600;
-}
-
-.babel-landing .footer-location svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--color-primary-accent);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
 }
 
 .babel-landing .placeholder-dashed {
@@ -2632,26 +2625,118 @@
     color: #fff;
 }
 
+/* Socials & Legal Row */
+.babel-landing .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+.babel-landing .footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.babel-landing .social-link {
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: #cfd9f5;
+    background: rgba(255, 255, 255, .07);
+    text-decoration: none;
+    transition: color .2s, background .2s, border-color .2s;
+}
+
+.babel-landing .social-link svg {
+    width: 30px;
+    height: 30px;
+}
+
+@media (hover: hover) {
+    .babel-landing .social-link:hover {
+        color: var(--color-white);
+        background: transparent;
+        border-color: var(--color-white);
+    }
+}
+
+.babel-landing .footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.babel-landing .footer-legal a {
+    color: #b9c6ee;
+    text-decoration: none;
+    font-size: .88rem;
+    transition: color .2s;
+}
+
+@media (hover: hover) {
+    .babel-landing .footer-legal a:hover {
+        color: #fff;
+    }
+}
+
+/* Bottom Copyright Bar */
 .babel-landing .footer-bottom {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    margin-top: 56px;
+    margin-top: 26px;
     padding-top: 22px;
     border-top: 1px solid rgba(255, 255, 255, .14);
     font-size: .85rem;
     color: #9fb0dd;
 }
 
+/* Tablet & Smartphone Mode */
 @media (max-width: 900px) {
     .babel-landing .footer-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 32px;
     }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
+    .babel-landing .site-footer {
+        padding: 52px 0 28px;
+    }
+
     .babel-landing .footer-grid {
         grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .babel-landing .footer-col a:not(.navbar-brand) {
+        padding: 4px 0;
+        margin-bottom: 6px;
+    }
+
+    .babel-landing .footer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 32px;
+        gap: 18px;
+    }
+
+    .babel-landing .footer-legal {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .babel-landing .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
     }
 }

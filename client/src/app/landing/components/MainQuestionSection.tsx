@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 
 const QUESTION_WORDS = [
-    { text: "¿Cuántas", highlight: false },
-    { text: "horas", highlight: true },
-    { text: "pierde", highlight: false },
-    { text: "un", highlight: false },
-    { text: "equipo", highlight: false },
-    { text: "consolidando", highlight: false },
-    { text: "datos", highlight: false },
-    { text: "que", highlight: false },
-    { text: "deberían", highlight: false },
-    { text: "estar", highlight: false },
-    { text: "listos", highlight: false },
-    { text: "en", highlight: true },
-    { text: "un", highlight: true },
-    { text: "clic?", highlight: true },
+    { text: "¿Cuántas" },
+    { text: "horas" },
+    { text: "pierde" },
+    { text: "un" },
+    { text: "equipo" },
+    { text: "consolidando" },
+    { text: "datos" },
+    { text: "que" },
+    { text: "deberían" },
+    { text: "estar" },
+    { text: "listos" },
+    { text: "en" },
+    { text: "un" },
+    { text: "clic?" },
 ];
 
 export const MainQuestionSection = () => {
@@ -57,9 +57,7 @@ export const MainQuestionSection = () => {
                         return (
                             <span
                                 key={`${word.text}-${index}`}
-                                className={`${isActive ? "is-active" : ""} ${
-                                    word.highlight ? "is-highlighted" : ""
-                                }`.trim()}
+                                className={`${isActive ? "is-active" : ""}`.trim()}
                             >
                                 {word.text}
                                 {index < QUESTION_WORDS.length - 1 ? " " : ""}

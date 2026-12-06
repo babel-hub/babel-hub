@@ -30,7 +30,6 @@ export const SolutionsSection = () => {
             const scrollable = Math.max(1, rect.height - vh);
             const p = Math.min(1, Math.max(0, -rect.top / scrollable));
 
-            // Reveal paragraph/CTAs and slide in the Panel Directivo card as you scroll
             const afterProgress = Math.min(1, Math.max(0, (p - 0.15) / 0.45));
             const screenProgress = Math.min(1, Math.max(0, (p - 0.2) / 0.5));
 
@@ -134,11 +133,9 @@ export const SolutionsSection = () => {
                 </div>
             </div>
 
-            {/* 4 Redesigned Feature Cards */}
             <div className="container">
                 <div className="solutions-grid">
                     <article className="solution-card card-t1" data-reveal>
-                        <small>01 / CENTRALIZA</small>
                         <div className="card-header-row">
                             <div className="card-icon">
                                 <svg viewBox="0 0 24 24">
@@ -169,7 +166,6 @@ export const SolutionsSection = () => {
                         data-reveal
                         style={{ "--delay": ".12s" } as CSSVars}
                     >
-                        <small>02 / AUTOMATIZA</small>
                         <div className="card-header-row">
                             <div className="card-icon">
                                 <svg viewBox="0 0 24 24">
@@ -209,22 +205,21 @@ export const SolutionsSection = () => {
                         data-reveal
                         style={{ "--delay": ".24s" } as CSSVars}
                     >
-                        <small>03 / CONECTA</small>
-                        <div className="card-header-row">
-                            <div className="card-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
-                                </svg>
+                            <div className="card-header-row">
+                                <div className="card-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+                                    </svg>
+                                </div>
+                                <h3>Comunidad conectada.</h3>
                             </div>
-                            <h3>Comunidad conectada.</h3>
-                        </div>
-                        <p>
-                            Canales directos y circulares trazables que mantienen informados a
-                            directivos, docentes y familias.
-                        </p>
-                        <div className="comm-icons">
-                            <SiGmail />
-                            <FaWhatsapp />
+                            <p>
+                                Canales directos y circulares trazables que mantienen informados a
+                                directivos, docentes y familias.
+                            </p>
+                        <div className="comm-icons flex h-full items-center gap-3 justify-center">
+                            <SiGmail className="size-8 text-white bg-linear-to-br from-[#EA4335] via-[#D93025] to-[#B31412] p-1.5 rounded-md" />
+                            <FaWhatsapp className="size-8 text-white bg-green-500 p-1 rounded-md" />
                         </div>
                         <div className="comm-box">
                             <div className="comm-row-1">
@@ -249,7 +244,6 @@ export const SolutionsSection = () => {
                         data-reveal
                         style={{ "--delay": ".36s" } as CSSVars}
                     >
-                        <small>04 / PREVIENE</small>
                         <div className="card-header-row">
                             <div className="card-icon">
                                 <svg viewBox="0 0 24 24">
