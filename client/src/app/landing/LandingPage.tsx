@@ -5,7 +5,6 @@ import { HeroSection } from "./components/HeroSection.tsx";
 import { SolutionsSection } from "./components/SolutionsSection.tsx";
 import { MainQuestionSection } from "./components/MainQuestionSection.tsx";
 import { PlatformShowcaseSection } from "./components/PlatformShowcaseSection.tsx";
-import { EcosystemTrackSection } from "./components/EcosystemTrackSection.tsx";
 import { StorySection } from "./components/StorySection.tsx";
 import { ModulesSection } from "./components/ModulesSection.tsx";
 import { ContactSection } from "./components/ContactSection.tsx";
@@ -88,9 +87,8 @@ export const LandingPage = () => {
                 <SolutionsSection />
                 <MainQuestionSection />
                 <PlatformShowcaseSection />
-                <EcosystemTrackSection />
-                <StorySection />
                 <ModulesSection />
+                <StorySection />
                 <ContactSection />
                 <FaqSection />
             </main>

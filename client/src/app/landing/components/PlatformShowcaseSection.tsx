@@ -121,11 +121,16 @@ export const PlatformShowcaseSection = () => {
                             </div>
 
                             <div className="window-body" id="showcase-viewport" key={current.id}>
-                                {current.id === "table" && <TableView />}
-                                {current.id === "bars" && <BarsView />}
-                                {current.id === "radar" && <RadarView />}
-                                {current.id === "heatmap" && <HeatmapView />}
-                                {current.id === "alerts" && <AlertsView />}
+                                <div className="view-wrapper">
+                                    <div className="view-content">
+                                        {current.id === "table" && <TableView />}
+                                        {current.id === "bars" && <BarsView />}
+                                        {current.id === "radar" && <RadarView />}
+                                        {current.id === "heatmap" && <HeatmapView />}
+                                        {current.id === "alerts" && <AlertsView />}
+                                    </div>
+                                    <div className="view-tip">{current.tip}</div>
+                                </div>
                             </div>
                         </div>
                     </div>

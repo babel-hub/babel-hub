@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { PROCESS_OPTIONS, type ProcessOption } from "../data/LandingContent.ts";
-import { LandingImage } from "./LandingImages.tsx";
 
 export const ContactSection = () => {
     const [selectedOption, setSelectedOption] = useState<ProcessOption | null>(null);
@@ -45,6 +44,16 @@ export const ContactSection = () => {
                                 </button>
                             ))}
                         </div>
+                        <p className="process-answer" id="process-answer" aria-live="polite">
+                            {selectedOption ? (
+                                <>
+                                    <b>{selectedOption.answerLead}</b>
+                                    {selectedOption.answerBody}
+                                </>
+                            ) : (
+                                "Elija uno y vea cómo lo aborda BABEL."
+                            )}
+                        </p>
                     </div>
 
                     <form id="contact-form" onSubmit={handleSubmit}>
@@ -99,24 +108,6 @@ export const ContactSection = () => {
                             </div>
                         )}
                     </form>
-
-                    <p className="process-answer" id="process-answer" aria-live="polite">
-                        {selectedOption ? (
-                            <>
-                                <b>{selectedOption.answerLead}</b>
-                                {selectedOption.answerBody}
-                            </>
-                        ) : (
-                            "Elija uno y vea cómo lo aborda BABEL."
-                        )}
-                    </p>
-
-                    <div className="contact-photo">
-                        <LandingImage
-                            alt="Directivos conversando sobre la gestión de su institución"
-                            label="Imagen: Reunión directivos (meet)"
-                        />
-                    </div>
                 </div>
             </div>
         </section>

@@ -9,40 +9,46 @@ export const StorySection = () => {
                     Una institución conectada llega más lejos
                 </h2>
 
-                <div className="community-photos">
-                    <figure className="community-photo-card" data-reveal>
-                        <LandingImage
-                            alt="Docente con su portátil y estudiantes en el aula"
-                            label="Imagen: Aula (e_aula)"
-                            style={{ objectPosition: "50% 30%" }}
-                        />
-                        <span>Docentes y estudiantes</span>
+                <div className="story-photos">
+                    <figure className="story-photo-item" data-reveal>
+                        <div className="photo-frame">
+                            <LandingImage
+                                alt="Docente con su portátil y estudiantes en el aula"
+                                label="Imagen: Aula (e_aula)"
+                                style={{ objectPosition: "35% 40%" }}
+                            />
+                        </div>
+                        <figcaption>Docentes y estudiantes</figcaption>
                     </figure>
 
                     <figure
-                        className="community-photo-card"
+                        className="story-photo-item"
                         data-reveal
                         style={{ "--delay": ".15s" } as CSSVars}
                     >
-                        <LandingImage
-                            alt="Equipo del colegio reunido en torno a un portátil"
-                            label="Imagen: Directivos (e_dir)"
-                            style={{ objectPosition: "50% 35%" }}
-                        />
-                        <span>Directivos y docentes</span>
+                        <div className="photo-frame">
+                            <LandingImage
+                                alt="Equipo del colegio reunido en torno a un portátil"
+                                label="Imagen: Directivos (e_dir)"
+                                style={{ objectPosition: "50% 35%" }}
+                            />
+                        </div>
+                        <figcaption>Directivos y docentes</figcaption>
                     </figure>
 
                     <figure
-                        className="community-photo-card"
+                        className="story-photo-item"
                         data-reveal
                         style={{ "--delay": ".3s" } as CSSVars}
                     >
-                        <LandingImage
-                            alt="Docente mostrando un portátil a una madre y su hija"
-                            label="Imagen: Familias (e_fam)"
-                            style={{ objectPosition: "50% 20%" }}
-                        />
-                        <span>Familias y docentes</span>
+                        <div className="photo-frame">
+                            <LandingImage
+                                alt="Docente mostrando un portátil a una madre y su hija"
+                                label="Imagen: Familias (e_fam)"
+                                style={{ objectPosition: "50% 20%" }}
+                            />
+                        </div>
+                        <figcaption>Familias y docentes</figcaption>
                     </figure>
                 </div>
 

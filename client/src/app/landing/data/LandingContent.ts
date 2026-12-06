@@ -10,6 +10,7 @@ export interface ShowcaseStep {
     title: string;
     windowTitle: string;
     description: string;
+    tip: string;
     bg: string;
 }
 
@@ -21,6 +22,7 @@ export const SHOWCASE_STEPS: ShowcaseStep[] = [
         windowTitle: "BABEL · Curso 701 — Seguimiento individual",
         description:
             "Consulta promedios, porcentaje de asistencia y nivel de alerta de cada estudiante en una sola vista.",
+        tip: "Filtra por curso, periodo o nivel de alerta en un solo clic.",
         bg: "#ffffff",
     },
     {
@@ -30,6 +32,7 @@ export const SHOWCASE_STEPS: ShowcaseStep[] = [
         windowTitle: "BABEL · Comparativo de promedios por grupo",
         description:
             "Compara el rendimiento entre grupos y periodos para enfocar planes de refuerzo donde más impactan.",
+        tip: "Detecta brechas entre grupos antes del cierre de boletines.",
         bg: "#F8F6FF",
     },
     {
@@ -39,6 +42,7 @@ export const SHOWCASE_STEPS: ShowcaseStep[] = [
         windowTitle: "BABEL · Promedio del curso vs. meta institucional",
         description:
             "Visualiza qué áreas están superando la meta del colegio y cuáles necesitan acompañamiento docente.",
+        tip: "Contrasta cada área frente a la meta académica institucional.",
         bg: "#F4F6FF",
     },
     {
@@ -48,6 +52,7 @@ export const SHOWCASE_STEPS: ShowcaseStep[] = [
         windowTitle: "BABEL · Registro diario por semana (últimos 14 días)",
         description:
             "Detecta patrones de inasistencia o retardos recurrentes antes de que afecten el cierre del periodo.",
+        tip: "Identifica días críticos de inasistencia o retardos por curso.",
         bg: "#F7F7FA",
     },
     {
@@ -57,6 +62,7 @@ export const SHOWCASE_STEPS: ShowcaseStep[] = [
         windowTitle: "BABEL · Distribución de alertas académicas y convivencia",
         description:
             "Prioriza casos por severidad para coordinar acciones oportunas entre directivos, docentes y familias.",
+        tip: "Prioriza intervenciones por nivel de riesgo académico o convivencia.",
         bg: "#FBF9FF",
     },
 ];
@@ -87,63 +93,62 @@ export const SHOWCASE_HEATMAP_ROWS = [
 ];
 
 export const SHOWCASE_ALERTS = [
-    { label: "Sin novedades", count: 142, color: "#3ecf70", pct: 58 },
-    { label: "Seguimiento preventivo", count: 56, color: "#ffd60a", pct: 23 },
-    { label: "Riesgo académico", count: 31, color: "#ff9f0a", pct: 13 },
-    { label: "Atención prioritaria", count: 15, color: "#ff3b30", pct: 6 },
+    { label: "Bajo", count: 142, color: "#3ecf70", pct: 58 },
+    { label: "Moderado", count: 56, color: "#ffd60a", pct: 23 },
+    { label: "Alto", count: 31, color: "#ff9f0a", pct: 13 },
+    { label: "Critico", count: 15, color: "#ff3b30", pct: 6 },
 ];
 
 export interface ModuleItem {
     id: string;
     title: string;
+    description: string;
+    placeholder: string;
     iconPath: string;
 }
 
 export const MODULES_LIST: ModuleItem[] = [
     {
-        id: "grades",
-        title: "Calificaciones y escalas",
+        id: "m1",
+        title: "Calificaciones y boletines",
+        description: "Registra notas con la escala de tu colegio y consolida boletines automáticamente.",
+        placeholder: "Imagen: Módulo Calificaciones (m1)",
         iconPath: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z",
     },
     {
-        id: "attendance",
+        id: "m2",
         title: "Control de asistencia",
+        description: "Toma lista por clase o jornada e identifica fallas reiteradas en segundos.",
+        placeholder: "Imagen: Módulo Asistencia (m2)",
         iconPath: "M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 11l2 2 4-4",
     },
     {
-        id: "coexistence",
+        id: "m3",
         title: "Observador y convivencia",
+        description: "Documenta anotaciones, bitácoras de seguimiento y publica lo autorizado a familias.",
+        placeholder: "Imagen: Módulo Convivencia (m3)",
         iconPath: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8",
     },
     {
-        id: "schedules",
-        title: "Horarios de clase",
+        id: "m4",
+        title: "Horarios y carga académica",
+        description: "Organiza cursos, asignaturas y horarios docentes sin cruces ni reprocesos.",
+        placeholder: "Imagen: Módulo Horarios (m4)",
         iconPath: "M3 4h18v18H3zM16 2v4M8 2v4M3 10h18",
     },
     {
-        id: "announcements",
+        id: "m5",
         title: "Comunicados y circulares",
+        description: "Envía anuncios institucionales por colegio o curso con trazabilidad de lectura.",
+        placeholder: "Imagen: Módulo Comunicados (m5)",
         iconPath: "M3 11l18-5v12L3 13v-2zM11.6 16.8a3 3 0 1 1-5.8-1.6",
     },
     {
-        id: "reports",
-        title: "Acumulados y boletines",
+        id: "m6",
+        title: "Alertas tempranas y reportes",
+        description: "Monitorea indicadores de riesgo académico y convivencia para intervenir a tiempo.",
+        placeholder: "Imagen: Módulo Alertas (m6)",
         iconPath: "M18 20V10M12 20V4M6 20v-6",
-    },
-    {
-        id: "alerts",
-        title: "Alertas tempranas",
-        iconPath: "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01",
-    },
-    {
-        id: "community",
-        title: "Comunidad y roles",
-        iconPath: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
-    },
-    {
-        id: "notifications",
-        title: "Resúmenes a familias",
-        iconPath: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6",
     },
 ];
 
