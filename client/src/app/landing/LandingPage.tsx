@@ -3,13 +3,13 @@ import "./landing.css";
 import { LandingNavbar } from "./components/LandingNavbar.tsx";
 import { HeroSection } from "./components/HeroSection.tsx";
 import { SolutionsSection } from "./components/SolutionsSection.tsx";
-import { MainQuestionSection } from "./components/MainQuestionSection.tsx";
 import { PlatformShowcaseSection } from "./components/PlatformShowcaseSection.tsx";
 import { StorySection } from "./components/StorySection.tsx";
 import { ModulesSection } from "./components/ModulesSection.tsx";
 import { ContactSection } from "./components/ContactSection.tsx";
 import { FaqSection } from "./components/FaqSection.tsx";
 import { LandingFooter } from "./components/LandingFooter.tsx";
+import { AppSimulatorSection } from "./components/AppSimulatorSection.tsx";
 
 export const LandingPage = () => {
     const rootRef = useRef<HTMLDivElement>(null);
@@ -85,7 +85,7 @@ export const LandingPage = () => {
             <main>
                 <HeroSection />
                 <SolutionsSection />
-                <MainQuestionSection />
+                <AppSimulatorSection />
                 <PlatformShowcaseSection />
                 <ModulesSection />
                 <StorySection />

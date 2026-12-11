@@ -174,7 +174,7 @@ export const SolutionsSection = () => {
                             </div>
                             <h3>Flujos sin fricción.</h3>
                         </div>
-                        <p>
+                        <p className="pb-5">
                             Sincroniza la planeación docente con la emisión de certificados y
                             boletines de forma automática.
                         </p>
@@ -217,7 +217,7 @@ export const SolutionsSection = () => {
                                 Canales directos y circulares trazables que mantienen informados a
                                 directivos, docentes y familias.
                             </p>
-                        <div className="comm-icons flex h-full items-center gap-3 justify-center">
+                        <div className="comm-icons flex h-full items-center py-5 gap-3 justify-center">
                             <SiGmail className="size-8 text-white bg-linear-to-br from-[#EA4335] via-[#D93025] to-[#B31412] p-1.5 rounded-md" />
                             <FaWhatsapp className="size-8 text-white bg-green-500 p-1 rounded-md" />
                         </div>
@@ -252,7 +252,7 @@ export const SolutionsSection = () => {
                             </div>
                             <h3>Alertas tempranas.</h3>
                         </div>
-                        <p>
+                        <p className="pb-5">
                             Detecta variaciones en asistencia o desempeño a tiempo para intervenir
                             antes del cierre de periodo.
                         </p>
